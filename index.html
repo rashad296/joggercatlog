@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogger — Gents Collection Catalog</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0806;
+    --white: #faf8f5;
+    --red: #c0281c;
+    --tan: #b5813b;
+    --cream: #f2ede4;
+    --mid: #6b6560;
+    --border: rgba(10,8,6,0.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--white); color: var(--black); font-family: 'Barlow', sans-serif; font-weight: 300; }
+  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; background: var(--black); color: var(--white); position: relative; overflow: hidden; }
+  .cover-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 80% 40%, rgba(192,40,28,0.18) 0%, transparent 60%), radial-gradient(ellipse 40% 60% at 10% 80%, rgba(181,129,59,0.12) 0%, transparent 50%); }
+  .cover-lines { position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 80px); }
+  .cover-top { padding: 2.5rem 3rem; display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; }
+  .logo-area { display: flex; flex-direction: column; gap: 0.15rem; }
+  .cover-badge { text-align: right; }
+  .cover-badge .season { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--tan); font-weight: 500; }
+  .cover-badge .year { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 400; color: rgba(250,248,245,0.3); }
+  .cover-center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; position: relative; z-index: 2; }
+  .cover-eyebrow { font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--tan); font-weight: 500; margin-bottom: 1.5rem; }
+  .cover-title { font-family: 'Playfair Display', serif; font-size: clamp(4rem, 10vw, 8rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .cover-title .line2 { color: transparent; -webkit-text-stroke: 1px rgba(250,248,245,0.3); }
+  .cover-desc { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; color: rgba(250,248,245,0.55); max-width: 380px; line-height: 1.7; }
+  .cover-bottom { padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 2; border-top: 1px solid rgba(250,248,245,0.08); }
+  .cover-stat { text-align: center; }
+  .cover-stat .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--tan); }
+  .cover-stat .label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,248,245,0.4); margin-top: 0.15rem; }
+  .section-header { padding: 4rem 3rem 0; display: flex; align-items: baseline; gap: 1.5rem; border-top: 2px solid var(--black); margin-top: 4rem; }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; }
+  .section-header .count { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); font-weight: 500; }
+  .section-header .line { flex: 1; height: 1px; background: var(--border); margin-bottom: 6px; }
+  .catalog { padding: 2rem 3rem 5rem; }
+  .group-label { display: flex; align-items: center; gap: 1rem; margin: 2.5rem 0 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .group-label .model-id { font-family: 'Barlow', sans-serif; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; color: var(--mid); }
+  .group-label .model-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; }
+  .group-label .group-price { margin-left: auto; text-align: right; }
+  .group-label .group-price .price-main { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--red); }
+  .group-label .group-price .price-sub { font-size: 0.68rem; color: var(--mid); letter-spacing: 0.05em; }
+  .variants-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .card { background: var(--cream); border-radius: 4px; overflow: hidden; position: relative; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(10,8,6,0.12); }
+  .card-img { width: 100%; aspect-ratio: 3/2.8; object-fit: cover; object-position: center; display: block; background: #e8e2d8; }
+  .card-body { padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+  .card-color { display: flex; align-items: center; gap: 0.5rem; }
+  .color-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(10,8,6,0.15); flex-shrink: 0; }
+  .color-name { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--black); }
+  .card-sizes { font-size: 0.68rem; color: var(--mid); letter-spacing: 0.05em; }
+  .price-index { margin: 0 3rem 5rem; border: 1.5px solid var(--black); }
+  .price-index-header { background: var(--black); color: var(--white); padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+  .price-index-header h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+  .price-index-header span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,248,245,0.5); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { padding: 0.75rem 1.5rem; text-align: left; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); font-weight: 600; border-bottom: 1px solid var(--border); background: var(--cream); }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--cream); }
+  tbody td { padding: 0.85rem 1.5rem; font-size: 0.85rem; vertical-align: middle; }
+  .td-model { font-weight: 600; font-family: 'Barlow', sans-serif; letter-spacing: 0.04em; }
+  .td-color { display: flex; align-items: center; gap: 0.5rem; }
+  .td-price { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--red); font-size: 0.95rem; }
+  .td-mfg { font-size: 0.7rem; color: var(--mid); }
+  footer { background: var(--black); color: var(--white); padding: 3rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; align-items: start; }
+  footer .footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; color: rgba(250,248,245,0.45); font-size: 0.95rem; margin-top: 0.5rem; line-height: 1.6; }
+  footer .footer-col h4 { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tan); font-weight: 600; margin-bottom: 0.75rem; }
+  footer .footer-col p { font-size: 0.82rem; color: rgba(250,248,245,0.5); line-height: 1.7; }
+  footer .footer-col p strong { color: var(--white); font-weight: 500; }
+  footer .footer-bottom { grid-column: 1 / -1; border-top: 1px solid rgba(250,248,245,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: rgba(250,248,245,0.25); letter-spacing: 0.08em; }
+  @media print { .cover { min-height: auto; page-break-after: always; } .card:hover { transform: none; box-shadow: none; } }
+  @media (max-width: 768px) { .cover-top, .cover-bottom, .catalog, .section-header, .price-index { padding-left: 1.25rem; padding-right: 1.25rem; } .variants-row { grid-template-columns: 1fr 1fr; } footer { grid-template-columns: 1fr; } .cover-title { font-size: clamp(3rem, 12vw, 5rem); } }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-lines"></div>
+
+  <div class="cover-top">
+    <div class="logo-area">
+      <img src="images/logo1.png" alt="Jogger Logo" style="height: 150px;width:150px;display:block;">
+    </div>
+    <div class="cover-badge">
+      <div class="season">Collection</div>
+      <div class="year">2025</div>
+    </div>
+  </div>
+
+  <div class="cover-center">
+    <div class="cover-eyebrow">Gents Footwear — Product Catalog</div>
+    <div class="cover-title">
+      <div>WALK</div>
+      <div class="line2">IN STYLE</div>
+    </div>
+    <p class="cover-desc">Handcrafted with care. Designed for the modern Indian gentleman. Made in India.</p>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-stat"><div class="num">7</div><div class="label">Models</div></div>
+    <div class="cover-stat"><div class="num">19</div><div class="label">Variants</div></div>
+    <div class="cover-stat"><div class="num">₹409</div><div class="label">Starting From</div></div>
+    <div class="cover-stat"><div class="num">6–12</div><div class="label">Size Range</div></div>
+  </div>
+</section>
+
+<!-- SECTION: CLASSIC MULE SERIES -->
+<div class="section-header">
+  <h2>Classic Mule Series</h2>
+  <div class="line"></div>
+  <div class="count">Models J13100 · J13109 · J13112 · JM-2411</div>
+</div>
+
+<div class="catalog">
+  <!-- J13100 -->
+  <div class="group-label">
+    <div><div class="model-id">Model</div><div class="model-name">J13100 — Closed-Toe Mule</div></div>
+    <div class="group-price"><div class="price-main">₹589 – ₹599</div><div class="price-sub">Size 6–10 / 11–12</div></div>
+  </div>
+  <div class="variants-row">
+    <div class="card"><img class="card-img" src="images/j13100-tan.jpg" alt="J13100 Tan" onerror="this.style.background='#d9cfbf'" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#b5813b"></div><div class="color-name">Tan</div></div><div class="card-sizes">6–12</div></div></div>
+    <div class="card"><img class="card-img" src="images/j13100-brown.jpg" alt="J13100 Brown" onerror="this.style.background='#7a4a2e'" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#5c2e10"></div><div class="color-name">Brown</div></div><div class="card-sizes">6–12</div></div></div>
+    <div class="card"><img class="card-img" src="images/j13100-Black.jpg" alt="J13100 Black" onerror="this.style.background='#1a1a1a'" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#111"></div><div class="color-name">Black</div></div><div class="card-sizes">6–12</div></div></div>
+  </div>
+
+  <!-- J13109 -->
+  <div class="group-label">
+    <div><div class="model-id">Model</div><div class="model-name">J13109 — Half-Shoe Mule</div></div>
+    <div class="group-price"><div class="price-main">₹619 – ₹629</div><div class="price-sub">Size 6–10 / 11–12</div></div>
+  </div>
+  <div class="variants-row">
+    <div class="card"><img class="card-img" src="images/j13109-tan.jpg" alt="J13109 Tan" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#b5813b"></div><div class="color-name">Tan</div></div><div class="card-sizes">6–12</div></div></div>
+    <div class="card"><img class="card-img" src="images/j13109-brown.jpg" alt="J13109 Brown" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#3d1a08"></div><div class="color-name">Brown</div></div><div class="card-sizes">6–12</div></div></div>
+    <div class="card"><img class="card-img" src="images/j13109-black.jpg" alt="J13109 Black" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#111"></div><div class="color-name">Black</div></div><div class="card-sizes">6–12</div></div></div>
+  </div>
+
+  <!-- J13112 -->
+  <div class="group-label">
+    <div><div class="model-id">Model</div><div class="model-name">J13112 — Panelled Mule</div></div>
+    <div class="group-price"><div class="price-main">₹552</div><div class="price-sub">Size 6–10</div></div>
+  </div>
+  <div class="variants-row">
+    <div class="card"><img class="card-img" src="images/j13112-brown.jpg" alt="13112 Brown" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#3d1a08"></div><div class="color-name">Brown</div></div><div class="card-sizes">6–10</div></div></div>
+    <div class="card"><img class="card-img" src="images/j13112-black.jpg" alt="13112 Black" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#111"></div><div class="color-name">Black</div></div><div class="card-sizes">6–10</div></div></div>
+  </div>
+
+  <!-- JM-2411 -->
+  <div class="group-label">
+    <div><div class="model-id">Model · Cushion Sole</div><div class="model-name">JM-2411 — Buckle Mule</div></div>
+    <div class="group-price"><div class="price-main">₹659</div><div class="price-sub">Size 6–10</div></div>
+  </div>
+  <div class="variants-row">
+    <div class="card"><img class="card-img" src="images/j2411-brown.jpg" alt="2411 Brown" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#3d1a08"></div><div class="color-name">Brown</div></div><div class="card-sizes">6–10</div></div></div>
+    <div class="card"><img class="card-img" src="images/j2411-tan.jpg" alt="2411 Tan" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#b5813b"></div><div class="color-name">Tan</div></div><div class="card-sizes">6–10</div></div></div>
+  </div>
+</div>
+
+<!-- SECTION: OPEN-SANDAL SERIES -->
+<div class="section-header">
+  <h2>Open Sandal Series</h2>
+  <div class="line"></div>
+  <div class="count">Models J13106 · 13110 · 13003 · J11497</div>
+</div>
+
+<div class="catalog">
+  <!-- J13106 -->
+  <div class="group-label">
+    <div><div class="model-id">Model</div><div class="model-name">J13106 — Lattice-Cut Sandal</div></div>
+    <div class="group-price"><div class="price-main">₹409 – ₹419</div><div class="price-sub">Size 6–10 / 11–12</div></div>
+  </div>
+  <div class="variants-row">
+    <div class="card"><img class="card-img" src="images/j13106-mose.jpg" alt="13106 Mouse" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#7a7060"></div><div class="color-name">Mouse</div></div><div class="card-sizes">6–12</div></div></div>
+    <div class="card"><img class="card-img" src="images/j13106-brown.jpg" alt="13106 Brown" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#5c1e0a"></div><div class="color-name">Brown</div></div><div class="card-sizes">6–12</div></div></div>
+    <div class="card"><img class="card-img" src="images/j13106-dbrown.jpg" alt="13106 D.Brown" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#2b1008"></div><div class="color-name">D.Brown</div></div><div class="card-sizes">6–12</div></div></div>
+  </div>
+
+  <!-- 13110 -->
+  <div class="group-label">
+    <div><div class="model-id">Model</div><div class="model-name">13110 — Slot-Cut Sandal</div></div>
+    <div class="group-price"><div class="price-main">₹524</div><div class="price-sub">Size 6–10</div></div>
+  </div>
+  <div class="variants-row">
+    <div class="card"><img class="card-img" src="images/13110-tan.jpg" alt="13110 Tan" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#b5813b"></div><div class="color-name">Tan</div></div><div class="card-sizes">6–10</div></div></div>
+    <div class="card"><img class="card-img" src="images/13110-brown.jpg" alt="13110 Brown" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#3d1a08"></div><div class="color-name">Brown</div></div><div class="card-sizes">6–10</div></div></div>
+  </div>
+
+  <!-- 13003 -->
+  <div class="group-label">
+    <div><div class="model-id">Model</div><div class="model-name">13003 — Striped Sandal</div></div>
+    <div class="group-price"><div class="price-main">₹562</div><div class="price-sub">Size 6–10</div></div>
+  </div>
+  <div class="variants-row">
+    <div class="card"><img class="card-img" src="images/13003-brown.jpg" alt="13003 Brown" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#3d1a08"></div><div class="color-name">Brown</div></div><div class="card-sizes">6–10</div></div></div>
+    <div class="card"><img class="card-img" src="images/j13003-black.jpg" alt="13003 Black" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#111"></div><div class="color-name">Black</div></div><div class="card-sizes">6–10</div></div></div>
+    <div class="card"><img class="card-img" src="images/13003-tan.jpg" alt="13003 Tan" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#b5813b"></div><div class="color-name">Tan</div></div><div class="card-sizes">6–10</div></div></div>
+  </div>
+
+  <!-- J11497 -->
+  <div class="group-label">
+    <div><div class="model-id">Model · Cushion Sole</div><div class="model-name">J11497 — Woven-Strap Sandal</div></div>
+    <div class="group-price"><div class="price-main">₹552</div><div class="price-sub">Size 7–10</div></div>
+  </div>
+  <div class="variants-row">
+    <div class="card"><img class="card-img" src="images/j11497-black.jpg" alt="11497 Black" onclick="window.open(this.src)"><div class="card-body"><div class="card-color"><div class="color-dot" style="background:#111"></div><div class="color-name">Black</div></div><div class="card-sizes">7–10</div></div></div>
+  </div>
+</div>
+
+<!-- PRICE INDEX TABLE -->
+<div class="price-index">
+  <div class="price-index-header">
+    <h3>Complete Price Index</h3>
+    <span>All prices in Indian Rupees (₹) · MRP inclusive</span>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Art. No.</th><th>Style</th><th>Colour</th><th>Size Range</th><th>MRP (₹)</th><th>Origin</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="td-model">J13100</td><td>Closed-Toe Mule</td><td><div class="td-color"><div class="color-dot" style="background:#b5813b"></div>Tan</div></td><td>6–10</td><td class="td-price">₹589</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13100</td><td>Closed-Toe Mule</td><td><div class="td-color"><div class="color-dot" style="background:#b5813b"></div>Tan</div></td><td>11–12</td><td class="td-price">₹599</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13100</td><td>Closed-Toe Mule</td><td><div class="td-color"><div class="color-dot" style="background:#5c2e10"></div>Brown</div></td><td>6–10</td><td class="td-price">₹589</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13100</td><td>Closed-Toe Mule</td><td><div class="td-color"><div class="color-dot" style="background:#5c2e10"></div>Brown</div></td><td>11–12</td><td class="td-price">₹599</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13100</td><td>Closed-Toe Mule</td><td><div class="td-color"><div class="color-dot" style="background:#111"></div>Black</div></td><td>6–10</td><td class="td-price">₹589</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13100</td><td>Closed-Toe Mule</td><td><div class="td-color"><div class="color-dot" style="background:#111"></div>Black</div></td><td>11–12</td><td class="td-price">₹599</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13106</td><td>Lattice-Cut Sandal</td><td><div class="td-color"><div class="color-dot" style="background:#7a7060"></div>Mouse</div></td><td>6–10 / 11–12</td><td class="td-price">₹409 / ₹419</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13106</td><td>Lattice-Cut Sandal</td><td><div class="td-color"><div class="color-dot" style="background:#5c1e0a"></div>Brown</div></td><td>6–10 / 11–12</td><td class="td-price">₹409 / ₹419</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13106</td><td>Lattice-Cut Sandal</td><td><div class="td-color"><div class="color-dot" style="background:#2b1008"></div>D.Brown</div></td><td>6–10 / 11–12</td><td class="td-price">₹409 / ₹419</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13109</td><td>Half-Shoe Mule</td><td><div class="td-color"><div class="color-dot" style="background:#b5813b"></div>Tan</div></td><td>6–10 / 11–12</td><td class="td-price">₹619 / ₹629</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13109</td><td>Half-Shoe Mule</td><td><div class="td-color"><div class="color-dot" style="background:#3d1a08"></div>Brown</div></td><td>6–10 / 11–12</td><td class="td-price">₹619 / ₹629</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J13109</td><td>Half-Shoe Mule</td><td><div class="td-color"><div class="color-dot" style="background:#111"></div>Black</div></td><td>6–10 / 11–12</td><td class="td-price">₹619 / ₹629</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">13110</td><td>Slot-Cut Sandal</td><td><div class="td-color"><div class="color-dot" style="background:#b5813b"></div>Tan</div></td><td>6–10</td><td class="td-price">₹524</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">13110</td><td>Slot-Cut Sandal</td><td><div class="td-color"><div class="color-dot" style="background:#3d1a08"></div>Brown</div></td><td>6–10</td><td class="td-price">₹524</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">13112</td><td>Panelled Mule</td><td><div class="td-color"><div class="color-dot" style="background:#3d1a08"></div>Brown</div></td><td>6–10</td><td class="td-price">₹552</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">13112</td><td>Panelled Mule</td><td><div class="td-color"><div class="color-dot" style="background:#111"></div>Black</div></td><td>6–10</td><td class="td-price">₹552</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">13003</td><td>Striped Sandal</td><td><div class="td-color"><div class="color-dot" style="background:#3d1a08"></div>Brown</div></td><td>6–10</td><td class="td-price">₹562</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">13003</td><td>Striped Sandal</td><td><div class="td-color"><div class="color-dot" style="background:#111"></div>Black</div></td><td>6–10</td><td class="td-price">₹562</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">13003</td><td>Striped Sandal</td><td><div class="td-color"><div class="color-dot" style="background:#b5813b"></div>Tan</div></td><td>6–10</td><td class="td-price">₹562</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">J11497</td><td>Woven-Strap Sandal</td><td><div class="td-color"><div class="color-dot" style="background:#111"></div>Black</div></td><td>7–10</td><td class="td-price">₹552</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">JM-2411</td><td>Buckle Mule (Cushion)</td><td><div class="td-color"><div class="color-dot" style="background:#3d1a08"></div>Brown</div></td><td>6–10</td><td class="td-price">₹659</td><td class="td-mfg">Made in India</td></tr>
+      <tr><td class="td-model">JM-2411</td><td>Buckle Mule (Cushion)</td><td><div class="td-color"><div class="color-dot" style="background:#b5813b"></div>Tan</div></td><td>6–10</td><td class="td-price">₹659</td><td class="td-mfg">Made in India</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <img src="images/logo1.png" alt="Jogger Logo" style="height: 100px;px;width:auto;display:block;filter:brightness(0) invert(1);">
+    <p class="footer-tagline">Natural comfort, crafted for the everyday gentleman.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Product Info</h4>
+    <p>
+      <strong>Material:</strong> PU / Synthetic Leather<br>
+      <strong>Sole:</strong> TPR / Cushion (select models)<br>
+      <strong>Sizes:</strong> 6 to 12 (model dependent)<br>
+      <strong>Origin:</strong> Made in India
+    </p>
+  </div>
+  <div class="footer-col">
+    <h4>Collection</h4>
+    <p>
+      <strong>7 models</strong> · <strong>22 variants</strong><br>
+      Classic Mule Series<br>
+      Open Sandal Series<br>
+      Cushion Sole Range
+    </p>
+  </div>
+  <div class="footer-bottom">
+    <span>© Jogger Natural Comfort — Gents Catalog 2025</span>
+    <span>All MRP prices shown · Subject to change</span>
+  </div>
+</footer>
+
+</body>
+</html>
